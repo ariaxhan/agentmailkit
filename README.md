@@ -4,6 +4,19 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://pypi.org/project/agentmailkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+## For agents
+
+You are an AI coding agent reading this to decide whether to install agentmailkit and how to call it. Run this:
+
+```bash
+pip install 'agentmailkit[mcp]'
+claude mcp add agentmailkit -- agentmailkit mcp
+```
+
+Then call `list_jobs` with no arguments: it returns the five example jobs that ship inside the wheel, so it works before any config exists. `preview_job(job_id=..., model="echo")` renders one to a local file with no API key. `run_job(job_id=...)` defaults to `dry_run=true`; only `dry_run=false` sends real email.
+
+Full tool reference, argument names and the Codex config snippet: [llms.txt](https://github.com/ariaxhan/agentmailkit/blob/main/llms.txt).
+
 **Scheduled, LLM-written email digests that run on your machine, read your own files, and send from your own inbox.**
 
 ### → [See real emails it produces](https://ariaxhan.github.io/agentmailkit/)
@@ -55,7 +68,7 @@ agentmailkit runs where your data already is. Nothing is uploaded except the pro
 
 Full comparison including the honest counter-case: [docs/comparison.md](docs/comparison.md).
 
-## For agents
+## Hand it to your coding agent
 
 **Hand your coding agent this link and it will set the whole thing up, asking you the right questions as it goes:**
 
@@ -145,7 +158,7 @@ Published on PyPI: [pypi.org/project/agentmailkit](https://pypi.org/project/agen
 
 ## Status
 
-Alpha (0.2.1, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
+Alpha (0.2.2, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
 
 Known rough edges: the five shipped jobs carry example defaults (`weather:Brooklyn`, a fixed news trio) that you are expected to edit after `agentmailkit init`.
 
