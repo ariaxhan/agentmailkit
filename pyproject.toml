@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentmailkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first engine for scheduled, LLM-generated email digests that read your own data and never leave your machine."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -30,6 +30,11 @@ gmail = ["google-api-python-client", "google-auth", "google-auth-oauthlib"]
 anthropic = ["anthropic"]
 openai = ["openai"]
 cloud = []  # cloudflare deploy adapter uses the wrangler CLI, no python dep
+# `agentmailkit mcp` only. The marker is load-bearing: the MCP SDK requires Python
+# 3.10, agentmailkit supports 3.9, and without it `pip install agentmailkit[mcp]` on
+# 3.9 fails as an unresolvable dependency instead of installing the rest of the
+# package. On 3.9 the extra is a no-op and `agentmailkit mcp` says why.
+mcp = ["mcp>=1.2; python_version >= '3.10'"]
 all = ["agentmailkit[gmail,anthropic,openai]"]
 dev = ["pytest", "ruff"]
 

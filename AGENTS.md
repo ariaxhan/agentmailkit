@@ -54,6 +54,11 @@ agentmailkit quickstart           # renders all five example jobs to a local HTM
 have configured anything. It forces `echo` as the model and `file` as delivery in code, so it
 needs no keys and structurally cannot email anyone.
 
+If you are working through an MCP client rather than a shell, `pip install 'agentmailkit[mcp]'`
+and `claude mcp add agentmailkit -- agentmailkit mcp` gives you `list_jobs`, `preview_job`,
+`run_job` and `list_plugins` as tools. `run_job` only sends when you pass `dry_run=false`;
+everything else stops before delivery. See "Use from Claude Code" in the README.
+
 ---
 
 ## 3. Create the config
