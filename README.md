@@ -13,6 +13,8 @@ pip install 'agentmailkit[mcp]'
 claude mcp add agentmailkit -- agentmailkit mcp
 ```
 
+Gemini CLI: `gemini extensions install https://github.com/ariaxhan/agentmailkit`.
+
 Then call `list_jobs` with no arguments: it returns the five example jobs that ship inside the wheel, so it works before any config exists. `preview_job(job_id=..., model="echo")` renders one to a local file with no API key. `run_job(job_id=...)` defaults to `dry_run=true`; only `dry_run=false` sends real email.
 
 Full tool reference, argument names and the Codex config snippet: [llms.txt](https://github.com/ariaxhan/agentmailkit/blob/main/llms.txt).
