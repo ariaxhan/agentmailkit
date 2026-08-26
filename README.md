@@ -67,6 +67,8 @@ https://github.com/ariaxhan/agentmailkit/blob/main/AGENTS.md
 
 ## Use from Claude Code
 
+<!-- mcp-name: io.github.ariaxhan/agentmailkit -->
+
 agentmailkit speaks [MCP](https://modelcontextprotocol.io), so your coding agent can drive it as a tool instead of you typing commands.
 
 ```bash
@@ -143,7 +145,7 @@ Published on PyPI: [pypi.org/project/agentmailkit](https://pypi.org/project/agen
 
 ## Status
 
-Alpha (0.2.0, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
+Alpha (0.2.1, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
 
 Known rough edges: the five shipped jobs carry example defaults (`weather:Brooklyn`, a fixed news trio) that you are expected to edit after `agentmailkit init`.
 
