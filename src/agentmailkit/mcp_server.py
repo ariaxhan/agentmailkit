@@ -192,22 +192,22 @@ def build_server(config_path: Optional[str] = None):
 
     @server.tool()
     def list_jobs() -> List[Dict[str, Any]]:
-        """List the configured agentmailkit jobs with their schedule, sources and delivery target."""
+        """List every configured job; takes no arguments and returns one object per job with id, schedule, sources, delivery, render, model and status."""
         return _LIST_JOBS(config_path)
 
     @server.tool()
     def run_job(job_id: str, dry_run: bool = True) -> Dict[str, Any]:
-        """Run one job through the real pipeline; the default dry_run=true never delivers, while dry_run=false sends real email from the configured inbox."""
+        """Run the job named by job_id through the real pipeline and return its run receipt; dry_run defaults to true and stops before delivery, while dry_run=false SENDS REAL EMAIL from the configured inbox."""
         return _RUN_JOB(job_id, dry_run, config_path)
 
     @server.tool()
     def preview_job(job_id: str, model: Optional[str] = None) -> Dict[str, Any]:
-        """Render what one job would email, using the quickstart preview path, which writes the digest to a local file and can never send."""
+        """Render what the job named by job_id would email, optionally overriding its model (pass model="echo" for an offline preview), and return subject, path, chars, truncated, body and would_deliver_to; this path writes to a local file and can never send."""
         return _PREVIEW_JOB(job_id, model, config_path)
 
     @server.tool()
     def list_plugins(kind: Optional[str] = None) -> Dict[str, List[str]]:
-        """List the registered plugins, optionally for one kind: source, model, gate, delivery, render or post."""
+        """List the registered plugin names grouped by kind, optionally narrowed to one kind out of source, model, gate, delivery, render or post."""
         return _LIST_PLUGINS(kind)
 
     return server

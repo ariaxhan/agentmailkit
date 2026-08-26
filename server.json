@@ -2,8 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ariaxhan/agentmailkit",
   "title": "agentmailkit",
-  "description": "Local-first scheduled LLM email digests that read your own data and never leave your machine.",
-  "version": "0.2.1",
+  "description": "Run scheduled LLM-written email digests from local files and feeds. Local-first MCP server.",
+  "version": "0.2.2",
+  "websiteUrl": "https://ariaxhan.com/projects/agentmailkit/",
   "repository": {
     "url": "https://github.com/ariaxhan/agentmailkit",
     "source": "github"
@@ -13,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "agentmailkit",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {

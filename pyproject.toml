@@ -4,13 +4,18 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentmailkit"
-version = "0.2.1"
+version = "0.2.2"
 description = "Local-first engine for scheduled, LLM-generated email digests that read your own data and never leave your machine."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Aria Han", email = "ariaxhan@gmail.com" }]
-keywords = ["email", "llm", "agent", "automation", "digest", "scheduler", "local-first", "claude", "openai", "newsletter"]
+keywords = [
+    "mcp", "mcp-server", "model-context-protocol", "claude-code", "codex",
+    "email-digest", "rss", "ai-agents", "local-first",
+    "email", "llm", "agent", "automation", "digest", "scheduler",
+    "claude", "openai", "newsletter",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
