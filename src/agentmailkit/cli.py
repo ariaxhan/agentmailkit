@@ -6,6 +6,7 @@
     agentmailkit quickstart [--out DIR]   # render every job to a local HTML gallery; never sends
     agentmailkit plugins                  # show registered plugins
     agentmailkit schedule <backend>       # emit scheduler config (launchd|cron|systemd|github|cloudflare)
+    agentmailkit mcp                      # serve the MCP tool interface over stdio
 """
 from __future__ import annotations
 
@@ -130,6 +131,27 @@ def cmd_schedule(args, cfg):
     return 0
 
 
+def cmd_mcp(args, cfg):
+    """Serve the MCP tool interface over stdio, for Claude Code / Codex and friends.
+
+    Config discovery is the CLI's own: the global `-C/--config` path if given, else the
+    normal search. It is passed down rather than the already-loaded `cfg` so each tool
+    call re-reads jobs from disk and a job edited mid-session takes effect without
+    restarting the server.
+    """
+    try:
+        from .mcp_server import serve
+    except RuntimeError as exc:            # SDK not installed
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    try:
+        serve(config_path=args.config)
+    except RuntimeError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="agentmailkit", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -149,6 +171,7 @@ def build_parser():
     sub.add_parser("plugins", help="list registered plugins")
     s = sub.add_parser("schedule", help="emit scheduler config")
     s.add_argument("backend", choices=["launchd", "cron", "systemd", "github", "cloudflare"])
+    sub.add_parser("mcp", help="serve the MCP tool interface over stdio (needs agentmailkit[mcp])")
     return p
 
 
@@ -160,7 +183,7 @@ def main(argv=None):
         os.environ["AGENTMAILKIT_CONFIG"] = args.config
     cfg = _config.load(start)
     handler = {"init": cmd_init, "list": cmd_list, "run": cmd_run, "quickstart": cmd_quickstart,
-               "plugins": cmd_plugins, "schedule": cmd_schedule}[args.cmd]
+               "plugins": cmd_plugins, "schedule": cmd_schedule, "mcp": cmd_mcp}[args.cmd]
     return handler(args, cfg)
 
 

@@ -65,6 +65,36 @@ https://github.com/ariaxhan/agentmailkit/blob/main/AGENTS.md
 
 [AGENTS.md](AGENTS.md) is a complete setup runbook: what to ask you, how to install, how to build your first job, how to verify before anything can send, and how to schedule it. `CLAUDE.md` is a symlink to the same file, so they can never drift apart.
 
+## Use from Claude Code
+
+agentmailkit speaks [MCP](https://modelcontextprotocol.io), so your coding agent can drive it as a tool instead of you typing commands.
+
+```bash
+pip install 'agentmailkit[mcp]'
+claude mcp add agentmailkit -- agentmailkit mcp
+```
+
+Codex, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.agentmailkit]
+command = "agentmailkit"
+args = ["mcp"]
+```
+
+| Tool | What it does |
+|---|---|
+| `list_jobs` | Every configured job with its schedule, sources and delivery target |
+| `preview_job` | Renders what one job would email, to a local file. Cannot send |
+| `run_job` | Runs one job. `dry_run` defaults to true |
+| `list_plugins` | Every registered source, model, gate, delivery backend and theme |
+
+Config is discovered exactly as the CLI discovers it, from wherever the server is started; pass `-C path/to/agentmailkit.json` in the `args` to pin one.
+
+**`run_job` with `dry_run=false` sends real email from your configured inbox.** Every other tool, and the default `dry_run=true`, stops before delivery.
+
+Needs Python 3.10 or newer, which is the MCP SDK's floor, not agentmailkit's.
+
 ## What ships
 
 | Job | Pulls | Interesting because |
@@ -104,6 +134,7 @@ https://github.com/ariaxhan/agentmailkit/blob/main/AGENTS.md
 pip install agentmailkit            # core, standard library only
 pip install agentmailkit[gmail]     # + Gmail delivery
 pip install agentmailkit[all]       # + Anthropic and OpenAI backends
+pip install agentmailkit[mcp]       # + the MCP server, to drive it from a coding agent
 ```
 
 The core has **zero required dependencies**. Backends pull their own libraries only when enabled.
@@ -112,7 +143,7 @@ Published on PyPI: [pypi.org/project/agentmailkit](https://pypi.org/project/agen
 
 ## Status
 
-Alpha (0.1.0, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
+Alpha (0.2.0, on PyPI). Engine, plugins, dedup, themes, delivery and scheduler emitters all work and are exercised end to end against live APIs. `quickstart` renders a full sample set from your own data on first run, with no keys and no network round-trip, and cannot send by construction.
 
 Known rough edges: the five shipped jobs carry example defaults (`weather:Brooklyn`, a fixed news trio) that you are expected to edit after `agentmailkit init`.
 
