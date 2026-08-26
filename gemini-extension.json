@@ -1,0 +1,12 @@
+{
+  "name": "agentmailkit",
+  "version": "0.2.2",
+  "description": "Scheduled LLM-written email digests: gather local files, git trees, RSS, arXiv and weather, render HTML, and deliver through Gmail or SMTP. Nothing sends unless the caller asks.",
+  "contextFileName": "llms.txt",
+  "mcpServers": {
+    "agentmailkit": {
+      "command": "uvx",
+      "args": ["--from", "agentmailkit[mcp]", "agentmailkit", "mcp"]
+    }
+  }
+}
