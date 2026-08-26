@@ -104,6 +104,8 @@ args = ["mcp"]
 | `run_job` | Runs one job. `dry_run` defaults to true |
 | `list_plugins` | Every registered source, model, gate, delivery backend and theme |
 
+Or in Docker, with your jobs on a mounted volume: `docker run -i --rm -v /path/to/jobs:/data mcp/agentmailkit`.
+
 Config is discovered exactly as the CLI discovers it, from wherever the server is started; pass `-C path/to/agentmailkit.json` in the `args` to pin one.
 
 **`run_job` with `dry_run=false` sends real email from your configured inbox.** Every other tool, and the default `dry_run=true`, stops before delivery.
